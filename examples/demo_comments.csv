@@ -1,0 +1,5 @@
+ext_comment_id,platform,post_id,author_id,author_name,body,created_at,is_hidden
+demo_001,fb,demo_post_1,user_1,Avery,"Love this, very helpful.",2026-01-01T10:00:00Z,false
+demo_002,fb,demo_post_1,user_2,Blake,"This looks like a scam.",2026-01-01T10:05:00Z,false
+demo_003,ig,demo_post_2,user_3,Casey,"How does this work?",2026-01-01T11:00:00Z,false
+demo_004,ig,demo_post_2,user_4,Drew,"The setup is confusing and expensive.",2026-01-01T11:15:00Z,false

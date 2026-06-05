@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comment Moderation Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Comment Moderation</h1>
+        <p id="last-updated">Loading dashboard data</p>
+      </div>
+      <button id="refresh" type="button" title="Refresh data">Refresh</button>
+    </header>
+
+    <main>
+      <section class="metrics" aria-label="Summary metrics">
+        <div class="metric"><span>Comments</span><strong id="m-comments">0</strong></div>
+        <div class="metric"><span>Harmful</span><strong id="m-harmful">0</strong></div>
+        <div class="metric"><span>Pending Review</span><strong id="m-pending">0</strong></div>
+        <div class="metric"><span>For Checking</span><strong id="m-checking">0</strong></div>
+        <div class="metric"><span>Dry-Run Actions</span><strong id="m-dryrun">0</strong></div>
+        <div class="metric"><span>Errors</span><strong id="m-errors">0</strong></div>
+      </section>
+
+      <nav class="tabs" aria-label="Dashboard sections">
+        <button class="tab active" type="button" data-tab="overview">Overview</button>
+        <button class="tab" type="button" data-tab="review">Review Queue</button>
+        <button class="tab" type="button" data-tab="comments">Comments</button>
+        <button class="tab" type="button" data-tab="runs">Runs</button>
+        <button class="tab" type="button" data-tab="actions">Actions</button>
+        <button class="tab" type="button" data-tab="errors">Errors</button>
+      </nav>
+
+      <section id="overview" class="tab-panel active">
+        <div class="grid two">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Label Breakdown</h2>
+            </div>
+            <div id="labels-chart" class="bars"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Sources</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Source</th><th>Platform</th><th>Type</th><th>Comments</th><th>Status</th></tr></thead>
+                <tbody id="sources-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="review" class="tab-panel">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Review Queue</h2>
+            <select id="review-status" aria-label="Review status filter">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="for_checking">For checking</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </section>
+      </section>
+
+      <section id="comments" class="tab-panel">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Recent Comments</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Source</th><th>Author</th><th>Label</th><th>Hidden</th><th>Body</th></tr></thead>
+              <tbody id="comments-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="runs" class="tab-panel">
+        <div class="grid three">
+          <section class="panel">
+            <div class="panel-head"><h2>Collection Runs</h2></div>
+            <div id="collection-runs" class="compact-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Classifier Runs</h2></div>
+            <div id="classifier-runs" class="compact-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Moderation Runs</h2></div>
+            <div id="moderation-runs" class="compact-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="actions" class="tab-panel">
+        <section class="panel">
+          <div class="panel-head"><h2>Moderation Actions</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Source</th><th>Type</th><th>Status</th><th>Dry Run</th><th>Comment</th></tr></thead>
+              <tbody id="actions-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="errors" class="tab-panel">
+        <section class="panel">
+          <div class="panel-head"><h2>Error Events</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Severity</th><th>Component</th><th>Code</th><th>Message</th></tr></thead>
+              <tbody id="errors-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

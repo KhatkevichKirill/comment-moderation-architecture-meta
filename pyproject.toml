@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comment-moderation-architecture-meta"
+version = "0.1.0"
+description = "Starter architecture for server-side Facebook and Instagram comment moderation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "psycopg2-binary>=2.9.9",
+  "python-dotenv>=1.0.1",
+  "requests>=2.32.0",
+  "uvicorn[standard]>=0.30.0",
+]
+
+[project.scripts]
+comment-moderation = "comment_moderation.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["comment_moderation*"]
+
+[tool.setuptools.package-data]
+comment_moderation = ["static/*.html", "static/*.css", "static/*.js"]
