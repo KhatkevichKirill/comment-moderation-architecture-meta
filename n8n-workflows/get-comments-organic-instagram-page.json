@@ -1,0 +1,678 @@
+{
+  "name": "Get comments Organic Instagram Page",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4909f2af-b286-43da-90c1-5728b4582081",
+              "name": "facebook_page_id",
+              "value": "YOUR_FACEBOOK_PAGE_ID",
+              "type": "string"
+            },
+            {
+              "id": "5e7f2948-3d07-44f4-b8d9-93a308a891ad",
+              "name": "instagram_id",
+              "value": "YOUR_INSTAGRAM_BUSINESS_ACCOUNT_ID",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -288,
+        112
+      ],
+      "id": "2f44c9ec-36a5-4d9e-a2e9-1962068e0fc4",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/{{ $json.instagram_id }}/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "id,timestamp"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -80,
+        -32
+      ],
+      "id": "d23b2d5e-d610-42b9-a31b-f630fdd94444",
+      "name": "Get Posts Instagram Cliff",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "__REPLACE_IN_N8N__",
+          "name": "Meta Graph API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ba8fa9de-560f-4b96-b67e-fc07dc2c8af4",
+              "leftValue": "={{ $json.next_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        -32
+      ],
+      "id": "44f021d7-23b8-4800-a3b8-9dc2da1bcc03",
+      "name": "If Has Next Page2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "update_url",
+              "name": "url",
+              "value": "={{ $json.next_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        656,
+        -48
+      ],
+      "id": "c5492dbb-6240-425c-ae1f-3bbdeadba200",
+      "name": "Set Next URL1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ba8fa9de-560f-4b96-b67e-fc07dc2c8af4",
+              "leftValue": "={{ $json.next_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        224
+      ],
+      "id": "834720de-f05c-4d4f-b188-3a2e5e93e5c2",
+      "name": "If Has Next Page"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "update_url",
+              "name": "url",
+              "value": "={{ $json.next_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1264,
+        208
+      ],
+      "id": "71151ffa-5808-43e4-ae47-7938c574c305",
+      "name": "Set Next URL"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/{{ $json.id }}/comments",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "id,text,username,timestamp,hidden"
+            },
+            {
+              "name": "since",
+              "value": "={{ Math.floor((Date.now() - 30*24*60*60*1000)/1000) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        528,
+        224
+      ],
+      "id": "538450be-28f1-4015-b329-65eb2e871e39",
+      "name": "Get Comments",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "__REPLACE_IN_N8N__",
+          "name": "Meta Graph API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        304,
+        224
+      ],
+      "id": "88eeb951-9d72-4b7f-a9e2-f9bdf1cac3ff",
+      "name": "Split posts"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        912,
+        464
+      ],
+      "id": "e8874a70-7dd1-4560-b03f-388c527ef03f",
+      "name": "Split comments"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1_kgBrzhjVUOLG_3iNwbueOSpyoZN6Icw3FEp1txCo48",
+          "mode": "list",
+          "cachedResultName": "Comment Moderation Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_kgBrzhjVUOLG_3iNwbueOSpyoZN6Icw3FEp1txCo48/edit?gid=2077159431#gid=2077159431"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Comments",
+          "mode": "name",
+          "cachedResultName": "Comments",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_kgBrzhjVUOLG_3iNwbueOSpyoZN6Icw3FEp1txCo48/edit#gid=2077159431"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_time": "={{ $json.timestamp }}",
+            "source": "instagram",
+            "message": "={{ $json.text }}",
+            "is_hidden": "={{ $json.hidden }}",
+            "username": "={{ $json.username }}",
+            "comment_id": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "comment_id"
+          ],
+          "schema": [
+            {
+              "id": "created_time",
+              "displayName": "created_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comment_id",
+              "displayName": "comment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is_hidden",
+              "displayName": "is_hidden",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "recommendation",
+              "displayName": "recommendation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "previous status",
+              "displayName": "previous status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "_action",
+              "displayName": "_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "_modReason",
+              "displayName": "_modReason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "_topScores",
+              "displayName": "_topScores",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "_flagged",
+              "displayName": "_flagged",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "final_status",
+              "displayName": "final_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1072,
+        464
+      ],
+      "id": "4ea0d6d2-2c79-4402-93db-51276cbec9c3",
+      "name": "Add comments",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REPLACE_IN_N8N__",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map((item) => {\n  const response = item.json || {};\n\n  return {\n    json: {\n      data: response.data || [],\n      next_url: response?.paging?.next || null,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        736,
+        224
+      ],
+      "id": "07d46cb8-7974-41a4-9257-8ecb706e4439",
+      "name": "Check Comments Pagination"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000); // 30 days\n\nreturn items.map((item) => {\n  const response = item.json || {};\n  const posts = response.data || [];\n\n  const freshPosts = posts.filter((p) => p.timestamp && new Date(p.timestamp) >= cutoff);\n\n  // stop if posts with old data\n  const hasAnyFresh = posts.some((p) => p.timestamp && new Date(p.timestamp) >= cutoff);\n\n  return {\n    json: {\n      data: freshPosts,\n      next_url: hasAnyFresh ? response?.paging?.next || null : null,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        -32
+      ],
+      "id": "1964b309-26fe-4c57-9cbb-9223bd158f38",
+      "name": "Check Posts Pagination"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1488,
+        208
+      ],
+      "id": "0ec29ff2-d6ce-40f9-adcd-10f0d80f1fff",
+      "name": "Get Comments (Pagination)"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -48
+      ],
+      "id": "66fa3c58-b16a-4388-9e31-80c36d39173c",
+      "name": "Get Posts (Pagination)"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 13,
+              "triggerAtMinute": null
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -496,
+        112
+      ],
+      "id": "cbfd270a-1e19-4f8a-8bc9-4287710b51da",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get Posts Instagram Cliff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Posts Instagram Cliff": {
+      "main": [
+        [
+          {
+            "node": "Check Posts Pagination",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Has Next Page2": {
+      "main": [
+        [
+          {
+            "node": "Set Next URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Next URL1": {
+      "main": [
+        [
+          {
+            "node": "Get Posts (Pagination)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Has Next Page": {
+      "main": [
+        [
+          {
+            "node": "Set Next URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Next URL": {
+      "main": [
+        [
+          {
+            "node": "Get Comments (Pagination)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Comments": {
+      "main": [
+        [
+          {
+            "node": "Check Comments Pagination",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split posts": {
+      "main": [
+        [
+          {
+            "node": "Get Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split comments": {
+      "main": [
+        [
+          {
+            "node": "Add comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Comments Pagination": {
+      "main": [
+        [
+          {
+            "node": "If Has Next Page",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Posts Pagination": {
+      "main": [
+        [
+          {
+            "node": "If Has Next Page2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Comments (Pagination)": {
+      "main": [
+        [
+          {
+            "node": "Check Comments Pagination",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Posts (Pagination)": {
+      "main": [
+        [
+          {
+            "node": "Check Posts Pagination",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "meta": {},
+  "tags": []
+}

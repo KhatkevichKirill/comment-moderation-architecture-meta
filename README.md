@@ -68,6 +68,7 @@ comment_moderation/app.py Dashboard API
 comment_moderation/static Dashboard web UI
 schema/postgres.sql       Idempotent Postgres schema
 examples/demo_comments.csv Demo input data
+n8n-workflows/            Sanitized legacy n8n workflow examples
 docs/architecture.md      Architecture overview
 docs/adapters.md          Extension contracts
 docker-compose.yml        Local Postgres
